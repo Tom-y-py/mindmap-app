@@ -1,0 +1,103 @@
+/* Reset and base styles */
+body, html {
+    margin: 0; padding: 0;
+    width: 100%; height: 100%;
+    overflow: hidden; /* Prevent native scrollbars */
+    background-color: #f4f7f9;
+    font-family: sans-serif;
+}
+
+header {
+    position: fixed;
+    top: 20px; left: 20px;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    pointer-events: none; /* Let clicks pass through unless on button */
+}
+
+header h1 { margin: 0; font-size: 1.2rem; color: #888; }
+header button { pointer-events: auto; }
+
+/* The Viewport Window */
+#viewport {
+    width: 100%; height: 100%;
+    cursor: grab;
+    position: relative;
+}
+
+#viewport:active { cursor: grabbing; }
+
+/* The container that actually moves */
+#pan-container {
+    position: absolute;
+    top: 0; left: 0;
+    transform-origin: 0 0;
+    /* Start in the middle-ish */
+}
+
+/* SVG Layer for Lines */
+#connections-layer {
+    position: absolute;
+    top: 0; left: 0;
+    z-index: 1; /* Behind nodes */
+    pointer-events: none; /* Let clicks pass through */
+    overflow: visible;
+}
+
+/* Styling the SVG paths */
+.connection-line {
+    fill: none;
+    stroke: #b0b8c3;
+    stroke-width: 2px;
+    /* Optional: add transition for smoother re-renders */
+    /* transition: d 0.2s ease; */
+}
+
+/* Node Styling */
+#nodes-layer {
+    position: relative;
+    z-index: 2; /* In front of SVG */
+    padding: 50px; /* Initial padding */
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+/* The horizontal layout structure */
+.node-wrapper { display: flex; align-items: center; }
+.children-container { display: flex; flex-direction: column; margin-left: 60px; gap: 20px; }
+
+/* The actual node box */
+.node-item {
+    background: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    border: 1px solid #dce4ec;
+    display: flex; align-items: center;
+    min-width: 150px;
+}
+
+input {
+    border: none; outline: none; font-size: 14px; flex-grow: 1;
+    font-family: inherit;
+}
+
+/* Node buttons */
+.node-btns { opacity: 0; transition: opacity 0.2s; margin-left: 8px; display: flex;}
+.node-item:hover .node-btns { opacity: 1; }
+
+.icon-btn {
+    border: none; background: none; cursor: pointer;
+    font-size: 16px; color: #aaa; padding: 2px 4px;
+    border-radius: 4px;
+}
+.icon-btn:hover { background: #eee; color: #555; }
+.add-btn { color: #4CAF50; } .del-btn { color: #F44336; }
+
+#add-root-btn {
+    padding: 8px 16px; background: white; border: 1px solid #ccc;
+    border-radius: 20px; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
